@@ -3,163 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Kalorii i Makroskładników</title>
+    <title>Kalkulator Kalorii i Makro</title>
     <style>
         :root {
-            --bg-color: #121212;
-            --text-color: #e0e0e0;
-            --heading-color: #ffffff;
-            --card-bg: #1e1e1e;
-            --card-border: #2c2c2c;
-            --input-bg: #2c2c2c;
-            --input-text: #ffffff;
-            --input-border: #444444;
-            --table-header-bg: #252525;
-            --table-border: #333333;
-            --table-hover: #262626;
-            --summary-bg: #162b22;
-            --accent-color: #2ecc71;
-            --accent-hover: #27ae60;
-            --btn-text: #121212;
+            --bg: #121212; --text: #e0e0e0; --head: #ffffff;
+            --card: #1e1e1e; --border: #2c2c2c; --in-bg: #2c2c2c;
+            --in-txt: #ffffff; --in-brd: #444444; --th-bg: #252525;
+            --sum-bg: #162b22; --acc: #2ecc71; --acc-h: #27ae60; --btn-t: #121212;
         }
-
         body.light-mode {
-            --bg-color: #f4f7f6;
-            --text-color: #333333;
-            --heading-color: #2c3e50;
-            --card-bg: #ffffff;
-            --card-border: #e0e0e0;
-            --input-bg: #ffffff;
-            --input-text: #333333;
-            --input-border: #cccccc;
-            --table-header-bg: #2c3e50;
-            --table-border: #dddddd;
-            --table-hover: #f9f9f9;
-            --summary-bg: #e8f8f5;
-            --accent-color: #27ae60;
-            --accent-hover: #219150;
-            --btn-text: #ffffff;
+            --bg: #f4f7f6; --text: #333333; --head: #2c3e50;
+            --card: #ffffff; --border: #e0e0e0; --in-bg: #ffffff;
+            --in-txt: #333333; --in-brd: #cccccc; --th-bg: #2c3e50;
+            --sum-bg: #e8f8f5; --acc: #27ae60; --acc-h: #219150; --btn-t: #ffffff;
         }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            max-width: 800px;
-            margin: 20px auto;
-            padding: 20px;
-            transition: background-color 0.3s, color 0.3s;
+            font-family: Arial, sans-serif; background: var(--bg); color: var(--text);
+            max-width: 800px; margin: 20px auto; padding: 20px; transition: 0.3s;
         }
-        .header-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        h1 {
-            margin: 0;
-            color: var(--heading-color);
-        }
-        h2 {
-            text-align: center;
-            color: var(--heading-color);
-            margin-top: 0;
-        }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        h1, h2 { color: var(--head); margin-top: 0; }
+        h2 { text-align: center; }
         .theme-btn {
-            background-color: var(--card-bg);
-            color: var(--heading-color);
-            border: 2px solid var(--accent-color);
-            padding: 10px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 0.95rem;
+            background: var(--card); color: var(--head); border: 2px solid var(--acc);
+            padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold;
         }
-        .theme-btn:hover {
-            background-color: var(--accent-color);
-            color: var(--btn-text);
-        }
+        .theme-btn:hover { background: var(--acc); color: var(--btn-t); }
         .card {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-            margin-bottom: 20px;
-            border: 1px solid var(--card-border);
+            background: var(--card); padding: 20px; border-radius: 10px;
+            margin-bottom: 20px; border: 1px solid var(--border);
         }
-        .form-group {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 15px;
-        }
-        select, input, button.action-btn {
-            padding: 10px;
-            border-radius: 5px;
-            font-size: 1rem;
-        }
-        select, input {
-            flex: 1;
-            min-width: 140px;
-            background-color: var(--input-bg);
-            color: var(--input-text);
-            border: 1px solid var(--input-border);
-        }
-        select:focus, input:focus {
-            outline: none;
-            border-color: var(--accent-color);
-        }
-        button.action-btn {
-            background-color: var(--accent-color);
-            color: var(--btn-text);
-            border: none;
-            cursor: pointer;
-            font-weight: bold;
-        }
-        button.action-btn:hover {
-            background-color: var(--accent-hover);
-        }
-        button.delete-btn {
-            background-color: #e74c3c;
-            color: #ffffff;
-            border: none;
-            border-radius: 5px;
-            padding: 5px 10px;
-            font-size: 0.9rem;
-            cursor: pointer;
-        }
-        button.delete-btn:hover {
-            background-color: #c0392b;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-        }
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--table-border);
-        }
-        th {
-            background-color: var(--table-header-bg);
-            color: #ffffff;
-        }
-        tr:hover {
-            background-color: var(--table-hover);
-        }
+        .form-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        select, input, button.action-btn { padding: 10px; border-radius: 5px; font-size: 1rem; }
+        select, input { flex: 1; min-width: 130px; background: var(--in-bg); color: var(--in-txt); border: 1px solid var(--in-brd); }
+        button.action-btn { background: var(--acc); color: var(--btn-t); border: none; cursor: pointer; font-weight: bold; }
+        button.action-btn:hover { background: var(--acc-h); }
+        button.del-btn { background: #e74c3c; color: #fff; border: none; border-radius: 5px; padding: 5px 10px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--th-bg); color: #fff; }
         .summary {
-            display: flex;
-            justify-content: space-around;
-            background-color: var(--summary-bg);
-            border: 1px solid var(--accent-color);
-            padding: 15px;
-            border-radius: 8px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: var(--accent-color);
+            display: flex; justify-content: space-around; background: var(--sum-bg);
+            border: 1px solid var(--acc); padding: 15px; border-radius: 8px;
+            font-size: 1.1rem; font-weight: bold; color: var(--acc);
         }
     </style>
 </head>
@@ -170,71 +56,58 @@
         <button id="themeToggle" class="theme-btn">☀️ Tryb jasny</button>
     </div>
 
-    <!-- Dodawanie posiłku do dziennika -->
     <div class="card">
         <h2>Dodaj posiłek z bazy</h2>
         <div class="form-group">
             <select id="foodSelect"></select>
-            <input type="number" id="weightInput" placeholder="Waga w gramach (np. 150)" min="1" value="100">
-            <button id="addMealBtn" class="action-btn">Dodaj do listy</button>
+            <input type="number" id="weightInput" placeholder="Waga (g)" min="1" value="100">
+            <button id="addMealBtn" class="action-btn">Dodaj</button>
         </div>
     </div>
 
-    <!-- Podsumowanie dnia -->
     <div class="card">
         <h2>Podsumowanie dnia</h2>
         <div class="summary">
             <div>Kalorie: <span id="totalKcal">0</span> kcal</div>
             <div>Białko: <span id="totalProtein">0</span> g</div>
-            <div>Węglowodany: <span id="totalCarbs">0</span> g</div>
+            <div>Węgle: <span id="totalCarbs">0</span> g</div>
         </div>
-
         <table>
             <thead>
                 <tr>
-                    <th>Produkt</th>
-                    <th>Waga (g)</th>
-                    <th>Kalorie (kcal)</th>
-                    <th>Białko (g)</th>
-                    <th>Węglowodany (g)</th>
-                    <th>Akcja</th>
+                    <th>Produkt</th><th>Waga</th><th>Kcal</th><th>Białko</th><th>Węgle</th><th>Akcja</th>
                 </tr>
             </thead>
             <tbody id="mealList"></tbody>
         </table>
     </div>
 
-    <!-- Dodawanie nowego produktu do bazy -->
     <div class="card">
-        <h2>Dodaj nowy produkt do bazy (wartości na 100g)</h2>
+        <h2>Dodaj produkt do bazy (na 100g)</h2>
         <div class="form-group">
-            <input type="text" id="newName" placeholder="Nazwa produktu">
-            <input type="number" id="newKcal" placeholder="Kcal / 100g" min="0">
-            <input type="number" id="newProtein" placeholder="Białko / 100g" min="0" step="0.1">
-            <input type="number" id="newCarbs" placeholder="Węgle / 100g" min="0" step="0.1">
-            <button id="addDbBtn" class="action-btn">Zapisz w bazie</button>
+            <input type="text" id="newName" placeholder="Nazwa">
+            <input type="number" id="newKcal" placeholder="Kcal" min="0">
+            <input type="number" id="newProtein" placeholder="Białko" min="0" step="0.1">
+            <input type="number" id="newCarbs" placeholder="Węgle" min="0" step="0.1">
+            <button id="addDbBtn" class="action-btn">Zapisz</button>
         </div>
     </div>
 
     <script>
         const themeBtn = document.getElementById("themeToggle");
-        themeBtn.addEventListener("click", function() {
+        themeBtn.onclick = function() {
             document.body.classList.toggle("light-mode");
-            if (document.body.classList.contains("light-mode")) {
-                themeBtn.textContent = "🌙 Tryb ciemny";
-            } else {
-                themeBtn.textContent = "☀️ Tryb jasny";
-            }
-        });
+            themeBtn.textContent = document.body.classList.contains("light-mode") ? "🌙 Tryb ciemny" : "☀️ Tryb jasny";
+        };
 
         const foodDatabase = [
-            { name: "Pierś z kurczaka (surowa)", kcal: 99, protein: 21.5, carbs: 0 },
-            { name: "Ryż biały (suchy)", kcal: 344, protein: 6.7, carbs: 78.9 },
-            { name: "Jajko kurze (100g)", kcal: 143, protein: 12.6, carbs: 0.7 },
+            { name: "Pierś z kurczaka", kcal: 99, protein: 21.5, carbs: 0 },
+            { name: "Ryż biały", kcal: 344, protein: 6.7, carbs: 78.9 },
+            { name: "Jajko kurze", kcal: 143, protein: 12.6, carbs: 0.7 },
             { name: "Płatki owsiane", kcal: 379, protein: 13.2, carbs: 67.7 },
             { name: "Banan", kcal: 89, protein: 1.1, carbs: 22.8 },
             { name: "Twaróg chudy", kcal: 99, protein: 19.8, carbs: 3.5 },
-            { name: "Chleb żytni razowy", kcal: 223, protein: 5.6, carbs: 45.5 },
+            { name: "Chleb żytni", kcal: 223, protein: 5.6, carbs: 45.5 },
             { name: "Łosoś świeży", kcal: 208, protein: 20.0, carbs: 0 },
             { name: "Ziemniaki", kcal: 77, protein: 2.0, carbs: 17.0 },
             { name: "Jabłko", kcal: 52, protein: 0.3, carbs: 13.8 }
@@ -245,54 +118,74 @@
         function renderSelect() {
             const select = document.getElementById("foodSelect");
             select.innerHTML = "";
-            foodDatabase.forEach((food, index) => {
-                const option = document.createElement("option");
-                option.value = index;
-                option.textContent = `${food.name} (${food.kcal} kcal | B: ${food.protein}g | W: ${food.carbs}g)`;
-                select.appendChild(option);
+            foodDatabase.forEach((food, i) => {
+                const opt = document.createElement("option");
+                opt.value = i;
+                opt.textContent = food.name + " (" + food.kcal + " kcal | B:" + food.protein + "g | W:" + food.carbs + "g)";
+                select.appendChild(opt);
             });
-        }
-
-        function addMeal() {
-            const select = document.getElementById("foodSelect");
-            const weight = parseFloat(document.getElementById("weightInput").value);
-
-            if (!weight || weight <= 0) {
-                alert("Podaj prawidłową wagę w gramach!");
-                return;
-            }
-
-            const food = foodDatabase[select.value];
-            const ratio = weight / 100;
-
-            dailyMeals.push({
-                name: food.name,
-                weight: weight,
-                kcal: (food.kcal * ratio).toFixed(1),
-                protein: (food.protein * ratio).toFixed(1),
-                carbs: (food.carbs * ratio).toFixed(1)
-            });
-
-            renderMeals();
-        }
-
-        function removeMeal(index) {
-            dailyMeals.splice(index, 1);
-            renderMeals();
         }
 
         function renderMeals() {
             const tbody = document.getElementById("mealList");
             tbody.innerHTML = "";
+            let tKcal = 0, tProt = 0, tCarb = 0;
 
-            let totalKcal = 0;
-            let totalProtein = 0;
-            let totalCarbs = 0;
+            dailyMeals.forEach((meal, i) => {
+                tKcal += parseFloat(meal.kcal);
+                tProt += parseFloat(meal.protein);
+                tCarb += parseFloat(meal.carbs);
 
-            dailyMeals.forEach((meal, index) => {
-                totalKcal += parseFloat(meal.kcal);
-                totalProtein += parseFloat(meal.protein);
-                totalCarbs += parseFloat(meal.carbs);
+                const row = tbody.insertRow();
+                row.insertCell().textContent = meal.name;
+                row.insertCell().textContent = meal.weight + " g";
+                row.insertCell().textContent = meal.kcal;
+                row.insertCell().textContent = meal.protein + " g";
+                row.insertCell().textContent = meal.carbs + " g";
 
-                const tr = document.createElement("tr");
-                tr.innerHTML = `
+                const btn = document.createElement("button");
+                btn.textContent = "Usuń";
+                btn.className = "del-btn";
+                btn.onclick = function() { dailyMeals.splice(i, 1); renderMeals(); };
+                row.insertCell().appendChild(btn);
+            });
+
+            document.getElementById("totalKcal").textContent = tKcal.toFixed(1);
+            document.getElementById("totalProtein").textContent = tProt.toFixed(1);
+            document.getElementById("totalCarbs").textContent = tCarb.toFixed(1);
+        }
+
+        document.getElementById("addMealBtn").onclick = function() {
+            const idx = document.getElementById("foodSelect").value;
+            const w = parseFloat(document.getElementById("weightInput").value);
+            if (!w || w <= 0) return alert("Podaj prawidłową wagę!");
+            const f = foodDatabase[idx];
+            const r = w / 100;
+            dailyMeals.push({
+                name: f.name, weight: w,
+                kcal: (f.kcal * r).toFixed(1),
+                protein: (f.protein * r).toFixed(1),
+                carbs: (f.carbs * r).toFixed(1)
+            });
+            renderMeals();
+        };
+
+        document.getElementById("addDbBtn").onclick = function() {
+            const name = document.getElementById("newName").value.trim();
+            const kcal = parseFloat(document.getElementById("newKcal").value);
+            const protein = parseFloat(document.getElementById("newProtein").value);
+            const carbs = parseFloat(document.getElementById("newCarbs").value);
+            if (!name || isNaN(kcal) || isNaN(protein) || isNaN(carbs)) return alert("Wypełnij wszystkie pola!");
+            foodDatabase.push({ name, kcal, protein, carbs });
+            renderSelect();
+            document.getElementById("newName").value = "";
+            document.getElementById("newKcal").value = "";
+            document.getElementById("newProtein").value = "";
+            document.getElementById("newCarbs").value = "";
+            alert("Dodano do bazy!");
+        };
+
+        renderSelect();
+    </script>
+</body>
+</html>
