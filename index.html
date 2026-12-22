@@ -167,7 +167,7 @@
 
     <div class="header-bar">
         <h1>Kalkulator Kalorii i Makro</h1>
-        <button id="themeToggle" class="theme-btn" onclick="toggleTheme()">☀️ Tryb jasny</button>
+        <button id="themeToggle" class="theme-btn">☀️ Tryb jasny</button>
     </div>
 
     <!-- Dodawanie posiłku do dziennika -->
@@ -176,7 +176,7 @@
         <div class="form-group">
             <select id="foodSelect"></select>
             <input type="number" id="weightInput" placeholder="Waga w gramach (np. 150)" min="1" value="100">
-            <button class="action-btn" onclick="addMeal()">Dodaj do listy</button>
+            <button id="addMealBtn" class="action-btn">Dodaj do listy</button>
         </div>
     </div>
 
@@ -212,27 +212,25 @@
             <input type="number" id="newKcal" placeholder="Kcal / 100g" min="0">
             <input type="number" id="newProtein" placeholder="Białko / 100g" min="0" step="0.1">
             <input type="number" id="newCarbs" placeholder="Węgle / 100g" min="0" step="0.1">
-            <button class="action-btn" onclick="addToDatabase()">Zapisz w bazie</button>
+            <button id="addDbBtn" class="action-btn">Zapisz w bazie</button>
         </div>
     </div>
 
     <script>
-        function toggleTheme() {
-            const body = document.body;
-            const btn = document.getElementById("themeToggle");
-            body.classList.toggle("light-mode");
-
-            if (body.classList.contains("light-mode")) {
-                btn.textContent = "🌙 Tryb ciemny";
+        const themeBtn = document.getElementById("themeToggle");
+        themeBtn.addEventListener("click", function() {
+            document.body.classList.toggle("light-mode");
+            if (document.body.classList.contains("light-mode")) {
+                themeBtn.textContent = "🌙 Tryb ciemny";
             } else {
-                btn.textContent = "☀️ Tryb jasny";
+                themeBtn.textContent = "☀️ Tryb jasny";
             }
-        }
+        });
 
         const foodDatabase = [
             { name: "Pierś z kurczaka (surowa)", kcal: 99, protein: 21.5, carbs: 0 },
             { name: "Ryż biały (suchy)", kcal: 344, protein: 6.7, carbs: 78.9 },
-            { name: "Jajko kurze (1 szt. ok. 60g -> tu 100g)", kcal: 143, protein: 12.6, carbs: 0.7 },
+            { name: "Jajko kurze (100g)", kcal: 143, protein: 12.6, carbs: 0.7 },
             { name: "Płatki owsiane", kcal: 379, protein: 13.2, carbs: 67.7 },
             { name: "Banan", kcal: 89, protein: 1.1, carbs: 22.8 },
             { name: "Twaróg chudy", kcal: 99, protein: 19.8, carbs: 3.5 },
@@ -296,5 +294,5 @@
                 totalProtein += parseFloat(meal.protein);
                 totalCarbs += parseFloat(meal.carbs);
 
-                const row = `
-                    <tr>
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
