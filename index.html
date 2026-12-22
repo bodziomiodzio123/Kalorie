@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Kalorii i Makroskładników</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .form-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        select, input, button {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        select, input {
+            flex: 1;
+            min-width: 140px;
+        }
+        button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+        button.delete-btn {
+            background-color: #e74c3c;
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+        button.delete-btn:hover {
+            background-color: #c0392b;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        .summary {
+            display: flex;
+            justify-content: space-around;
+            background-color: #e8f8f5;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #16a085;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Kalkulator Kalorii i Makro</h1>
+
+    <!-- Dodawanie posiłku do dziennika -->
+    <div class="card">
+        <h2>Dodaj posiłek z bazy</h2>
+        <div class="form-group">
+            <select id="foodSelect"></select>
+            <input type="number" id="weightInput" placeholder="Waga w gramach (np. 150)" min="1" value="100">
+            <button onclick="addMeal()">Dodaj do listy</button>
+        </div>
+    </div>
+
+    <!-- Podsumowanie dnia -->
+    <div class="card">
+        <h2>Podsumowanie dnia</h2>
+        <div class="summary">
+            <div>Kalorie: <span id="totalKcal">0</span> kcal</div>
+            <div>Białko: <span id="totalProtein">0</span> g</div>
+            <div>Węglowodany: <span id="totalCarbs">0</span> g</div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Produkt</th>
+                    <th>Waga (g)</th>
+                    <th>Kalorie (kcal)</th>
+                    <th>Białko (g)</th>
+                    <th>Węglowodany (g)</th>
+                    <th>Akcja</th>
+                </tr>
+            </thead>
+            <tbody id="mealList"></tbody>
+        </table>
+    </div>
+
+    <!-- Dodawanie nowego produktu do bazy -->
+    <div class="card">
+        <h2>Dodaj nowy produkt do bazy (wartości na 100g)</h2>
+        <div class="form-group">
+            <input type="text" id="newName" placeholder="Nazwa produktu">
+            <input type="number" id="newKcal" placeholder="Kcal / 100g" min="0">
+            <input type="number" id="newProtein" placeholder="Białko / 100g" min="0" step="0.1">
+            <input type="number" id="newCarbs" placeholder="Węgle / 100g" min="0" step="0.1">
+            <button onclick="addToDatabase()">Zapisz w bazie</button>
+        </div>
+    </div>
+
+    <script>
+        // Baza danych produktów (wartości na 100g)
+        const foodDatabase = [
+            { name: "Pierś z kurczaka (surowa)", kcal: 99, protein: 21.5, carbs: 0 },
+            { name: "Ryż biały (suchy)", kcal: 344, protein: 6.7, carbs: 78.9 },
+            { name: "Jajko kurze (1 szt. ok. 60g -> tu 100g)", kcal: 143, protein: 12.6, carbs: 0.7 },
+            { name: "Płatki owsiane", kcal: 379, protein: 13.2, carbs: 67.7 },
+            { name: "Banan", kcal: 89, protein: 1.1, carbs: 22.8 },
+            { name: "Twaróg chudy", kcal: 99, protein: 19.8, carbs: 3.5 },
+            { name: "Chleb żytni razowy", kcal: 223, protein: 5.6, carbs: 45.5 },
+            { name: "Łosoś świeży", kcal: 208, protein: 20.0, carbs: 0 },
+            { name: "Ziemniaki", kcal: 77, protein: 2.0, carbs: 17.0 },
+            { name: "Jabłko", kcal: 52, protein: 0.3, carbs: 13.8 }
+        ];
+
+        let dailyMeals = [];
+
+        // Wypełnienie listy rozwijanej produktami z bazy
+        function renderSelect() {
+            const select = document.getElementById("foodSelect");
+            select.innerHTML = "";
+            foodDatabase.forEach((food, index) => {
+                const option = document.createElement("option");
+                option.value = index;
+                option.textContent = `${food.name} (${food.kcal} kcal | B: ${food.protein}g | W: ${food.carbs}g)`;
+                select.appendChild(option);
+            });
+        }
+
+        // Dodanie posiłku do dziennego jadłospisu
+        function addMeal() {
+            const select = document.getElementById("foodSelect");
+            const weight = parseFloat(document.getElementById("weightInput").value);
+
+            if (!weight || weight <= 0) {
+                alert("Podaj prawidłową wagę w gramach!");
+                return;
+            }
+
+            const food = foodDatabase[select.value];
+            const ratio = weight / 100;
+
+            dailyMeals.push({
+                name: food.name,
+                weight: weight,
+                kcal: (food.kcal * ratio).toFixed(1),
+                protein: (food.protein * ratio).toFixed(1),
+                carbs: (food.carbs * ratio).toFixed(1)
+            });
+
+            renderMeals();
+        }
+
+        // Usunięcie posiłku z listy
+        function removeMeal(index) {
+            dailyMeals.splice(index, 1);
+            renderMeals();
+        }
+
+        // Odświeżenie tabeli i sumy makroskładników
+        function renderMeals() {
+            const tbody = document.getElementById("mealList");
+            tbody.innerHTML = "";
+
+            let totalKcal = 0;
+            let totalProtein = 0;
+            let totalCarbs = 0;
+
+            dailyMeals.forEach((meal, index) => {
+                totalKcal += parseFloat(meal.kcal);
+                totalProtein += parseFloat(meal.protein);
+                totalCarbs += parseFloat(meal.carbs);
+
+                const row = `
+                    <tr>
+                        <td>${meal.name}</td>
+                        <td>${meal.weight} g</td>
+                        <td>${meal.kcal}</td>
+                        <td>${meal.protein} g</td>
+                        <td>${meal.carbs} g</td>
+                        <td><button class="delete-btn" onclick="removeMeal(${index})">Usuń</button></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+
+            document.getElementById("totalKcal").textContent = totalKcal.toFixed(1);
+            document.getElementById("totalProtein").textContent = totalProtein.toFixed(1);
+            document.getElementById("totalCarbs").textContent = totalCarbs.toFixed(1);
+        }
+
+        // Dodanie własnego produktu do bazy w pamięci strony
+        function addToDatabase() {
+            const name = document.getElementById("newName").value.trim();
+            const kcal = parseFloat(document.getElementById("newKcal").value);
+            const protein = parseFloat(document.getElementById("newProtein").value);
+            const carbs = parseFloat(document.getElementById("newCarbs").value);
+
+            if (!name || isNaN(kcal) || isNaN(protein) || isNaN(carbs)) {
+                alert("Wypełnij poprawnie wszystkie pola nowego produktu!");
+                return;
+            }
+
+            foodDatabase.push({ name, kcal, protein, carbs });
+            renderSelect();
+
+            // Czyszczenie pól
+            document.getElementById("newName").value = "";
+            document.getElementById("newKcal").value = "";
+            document.getElementById("newProtein").value = "";
+            document.getElementById("newCarbs").value = "";
+            alert("Dodano produkt do listy wyboru!");
+        }
+
+        // Inicjalizacja przy starcie
+        renderSelect();
+    </script>
+
+</body>
+</html>
