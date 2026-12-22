@@ -3,27 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Kalorii i Makroskładników - Dark Mode</title>
+    <title>Kalkulator Kalorii i Makroskładników</title>
     <style>
+        :root {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --heading-color: #ffffff;
+            --card-bg: #1e1e1e;
+            --card-border: #2c2c2c;
+            --input-bg: #2c2c2c;
+            --input-text: #ffffff;
+            --input-border: #444444;
+            --table-header-bg: #252525;
+            --table-border: #333333;
+            --table-hover: #262626;
+            --summary-bg: #162b22;
+            --accent-color: #2ecc71;
+            --accent-hover: #27ae60;
+            --btn-text: #121212;
+        }
+
+        body.light-mode {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --heading-color: #2c3e50;
+            --card-bg: #ffffff;
+            --card-border: #e0e0e0;
+            --input-bg: #ffffff;
+            --input-text: #333333;
+            --input-border: #cccccc;
+            --table-header-bg: #2c3e50;
+            --table-border: #dddddd;
+            --table-hover: #f9f9f9;
+            --summary-bg: #e8f8f5;
+            --accent-color: #27ae60;
+            --accent-hover: #219150;
+            --btn-text: #ffffff;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #e0e0e0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             max-width: 800px;
-            margin: 30px auto;
+            margin: 20px auto;
             padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
         }
-        h1, h2 {
+        .header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        h1 {
+            margin: 0;
+            color: var(--heading-color);
+        }
+        h2 {
             text-align: center;
-            color: #ffffff;
+            color: var(--heading-color);
+            margin-top: 0;
+        }
+        .theme-btn {
+            background-color: var(--card-bg);
+            color: var(--heading-color);
+            border: 2px solid var(--accent-color);
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .theme-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
         }
         .card {
-            background: #1e1e1e;
+            background: var(--card-bg);
             padding: 20px;
             border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
             margin-bottom: 20px;
-            border: 1px solid #2c2c2c;
+            border: 1px solid var(--card-border);
         }
         .form-group {
             display: flex;
@@ -31,7 +95,7 @@
             flex-wrap: wrap;
             margin-bottom: 15px;
         }
-        select, input, button {
+        select, input, button.action-btn {
             padding: 10px;
             border-radius: 5px;
             font-size: 1rem;
@@ -39,30 +103,32 @@
         select, input {
             flex: 1;
             min-width: 140px;
-            background-color: #2c2c2c;
-            color: #ffffff;
-            border: 1px solid #444;
+            background-color: var(--input-bg);
+            color: var(--input-text);
+            border: 1px solid var(--input-border);
         }
         select:focus, input:focus {
             outline: none;
-            border-color: #2ecc71;
+            border-color: var(--accent-color);
         }
-        button {
-            background-color: #2ecc71;
-            color: #121212;
+        button.action-btn {
+            background-color: var(--accent-color);
+            color: var(--btn-text);
             border: none;
             cursor: pointer;
             font-weight: bold;
-            transition: background-color 0.2s;
         }
-        button:hover {
-            background-color: #27ae60;
+        button.action-btn:hover {
+            background-color: var(--accent-hover);
         }
         button.delete-btn {
             background-color: #e74c3c;
             color: #ffffff;
+            border: none;
+            border-radius: 5px;
             padding: 5px 10px;
             font-size: 0.9rem;
+            cursor: pointer;
         }
         button.delete-btn:hover {
             background-color: #c0392b;
@@ -75,31 +141,34 @@
         th, td {
             padding: 12px;
             text-align: left;
-            border-bottom: 1px solid #333;
+            border-bottom: 1px solid var(--table-border);
         }
         th {
-            background-color: #252525;
-            color: #2ecc71;
+            background-color: var(--table-header-bg);
+            color: #ffffff;
         }
         tr:hover {
-            background-color: #262626;
+            background-color: var(--table-hover);
         }
         .summary {
             display: flex;
             justify-content: space-around;
-            background-color: #162b22;
-            border: 1px solid #2ecc71;
+            background-color: var(--summary-bg);
+            border: 1px solid var(--accent-color);
             padding: 15px;
             border-radius: 8px;
             font-size: 1.2rem;
             font-weight: bold;
-            color: #2ecc71;
+            color: var(--accent-color);
         }
     </style>
 </head>
 <body>
 
-    <h1>Kalkulator Kalorii i Makro</h1>
+    <div class="header-bar">
+        <h1>Kalkulator Kalorii i Makro</h1>
+        <button id="themeToggle" class="theme-btn" onclick="toggleTheme()">☀️ Tryb jasny</button>
+    </div>
 
     <!-- Dodawanie posiłku do dziennika -->
     <div class="card">
@@ -107,7 +176,7 @@
         <div class="form-group">
             <select id="foodSelect"></select>
             <input type="number" id="weightInput" placeholder="Waga w gramach (np. 150)" min="1" value="100">
-            <button onclick="addMeal()">Dodaj do listy</button>
+            <button class="action-btn" onclick="addMeal()">Dodaj do listy</button>
         </div>
     </div>
 
@@ -143,11 +212,23 @@
             <input type="number" id="newKcal" placeholder="Kcal / 100g" min="0">
             <input type="number" id="newProtein" placeholder="Białko / 100g" min="0" step="0.1">
             <input type="number" id="newCarbs" placeholder="Węgle / 100g" min="0" step="0.1">
-            <button onclick="addToDatabase()">Zapisz w bazie</button>
+            <button class="action-btn" onclick="addToDatabase()">Zapisz w bazie</button>
         </div>
     </div>
 
     <script>
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById("themeToggle");
+            body.classList.toggle("light-mode");
+
+            if (body.classList.contains("light-mode")) {
+                btn.textContent = "🌙 Tryb ciemny";
+            } else {
+                btn.textContent = "☀️ Tryb jasny";
+            }
+        }
+
         const foodDatabase = [
             { name: "Pierś z kurczaka (surowa)", kcal: 99, protein: 21.5, carbs: 0 },
             { name: "Ryż biały (suchy)", kcal: 344, protein: 6.7, carbs: 78.9 },
@@ -217,47 +298,3 @@
 
                 const row = `
                     <tr>
-                        <td>${meal.name}</td>
-                        <td>${meal.weight} g</td>
-                        <td>${meal.kcal}</td>
-                        <td>${meal.protein} g</td>
-                        <td>${meal.carbs} g</td>
-                        <td><button class="delete-btn" onclick="removeMeal(${index})">Usuń</button></td>
-                    </tr>
-                `;
-                tbody.innerHTML += row;
-            });
-
-            document.getElementById("totalKcal").textContent = totalKcal.toFixed(1);
-            document.getElementById("totalProtein").textContent = totalProtein.toFixed(1);
-            document.getElementById("totalCarbs").textContent = totalCarbs.toFixed(1);
-        }
-
-        function addToDatabase() {
-            const name = document.getElementById("newName").value.trim();
-            const kcal = parseFloat(document.getElementById("newKcal").value);
-            const protein = parseFloat(document.getElementById("newProtein").value);
-            const carbs = parseFloat(document.getElementById("newCarbs").value);
-
-            if (!name || isNaN(kcal) || isNaN(protein) || isNaN(carbs)) {
-                alert("Wypełnij poprawnie wszystkie pola nowego produktu!");
-                return;
-            }
-
-            foodDatabase.push({ name, kcal, protein, carbs });
-            renderSelect();
-
-            document.getElementById("newName").value = "";
-            document.getElementById("newKcal").value = "";
-            document.getElementById("newProtein").value = "";
-            document.getElementById("newCarbs").value = "";
-            alert("Dodano produkt do listy wyboru!");
-        }
-
-        renderSelect();
-    </script>
-
-</body>
-</html>
-
-</html>
