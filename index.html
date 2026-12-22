@@ -21,9 +21,14 @@
             font-family: Arial, sans-serif; background: var(--bg); color: var(--text);
             max-width: 800px; margin: 20px auto; padding: 20px; transition: 0.3s;
         }
-        .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        h1, h2 { color: var(--head); margin-top: 0; }
-        h2 { text-align: center; }
+        .header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .header-right { display: flex; align-items: center; gap: 15px; }
+        .clock {
+            font-size: 1.2rem; font-weight: bold; color: var(--acc);
+            background: var(--card); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border);
+        }
+        h1, h2 { color: var(--head); margin-top: 0; margin-bottom: 0; }
+        h2 { text-align: center; margin-bottom: 15px; }
         .theme-btn {
             background: var(--card); color: var(--head); border: 2px solid var(--acc);
             padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold;
@@ -53,7 +58,10 @@
 
     <div class="header-bar">
         <h1>Kalkulator Kalorii i Makro</h1>
-        <button id="themeToggle" class="theme-btn">☀️ Tryb jasny</button>
+        <div class="header-right">
+            <div id="clock" class="clock">00:00:00</div>
+            <button id="themeToggle" class="theme-btn">☀️ Tryb jasny</button>
+        </div>
     </div>
 
     <div class="card">
@@ -94,6 +102,13 @@
     </div>
 
     <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById("clock").textContent = now.toLocaleTimeString("pl-PL");
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
         const themeBtn = document.getElementById("themeToggle");
         themeBtn.onclick = function() {
             document.body.classList.toggle("light-mode");
