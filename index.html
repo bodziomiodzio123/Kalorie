@@ -3,26 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kalkulator Kalorii i Makroskładników</title>
+    <title>Kalkulator Kalorii i Makroskładników - Dark Mode</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
+            background-color: #121212;
+            color: #e0e0e0;
             max-width: 800px;
             margin: 30px auto;
             padding: 20px;
         }
         h1, h2 {
             text-align: center;
-            color: #2c3e50;
+            color: #ffffff;
         }
         .card {
-            background: #fff;
+            background: #1e1e1e;
             padding: 20px;
             border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
             margin-bottom: 20px;
+            border: 1px solid #2c2c2c;
         }
         .form-group {
             display: flex;
@@ -32,26 +33,34 @@
         }
         select, input, button {
             padding: 10px;
-            border: 1px solid #ccc;
             border-radius: 5px;
             font-size: 1rem;
         }
         select, input {
             flex: 1;
             min-width: 140px;
+            background-color: #2c2c2c;
+            color: #ffffff;
+            border: 1px solid #444;
+        }
+        select:focus, input:focus {
+            outline: none;
+            border-color: #2ecc71;
         }
         button {
-            background-color: #27ae60;
-            color: white;
+            background-color: #2ecc71;
+            color: #121212;
             border: none;
             cursor: pointer;
             font-weight: bold;
+            transition: background-color 0.2s;
         }
         button:hover {
-            background-color: #219150;
+            background-color: #27ae60;
         }
         button.delete-btn {
             background-color: #e74c3c;
+            color: #ffffff;
             padding: 5px 10px;
             font-size: 0.9rem;
         }
@@ -66,21 +75,25 @@
         th, td {
             padding: 12px;
             text-align: left;
-            border-bottom: 1px solid #ddd;
+            border-bottom: 1px solid #333;
         }
         th {
-            background-color: #2c3e50;
-            color: white;
+            background-color: #252525;
+            color: #2ecc71;
+        }
+        tr:hover {
+            background-color: #262626;
         }
         .summary {
             display: flex;
             justify-content: space-around;
-            background-color: #e8f8f5;
+            background-color: #162b22;
+            border: 1px solid #2ecc71;
             padding: 15px;
             border-radius: 8px;
             font-size: 1.2rem;
             font-weight: bold;
-            color: #16a085;
+            color: #2ecc71;
         }
     </style>
 </head>
@@ -135,7 +148,6 @@
     </div>
 
     <script>
-        // Baza danych produktów (wartości na 100g)
         const foodDatabase = [
             { name: "Pierś z kurczaka (surowa)", kcal: 99, protein: 21.5, carbs: 0 },
             { name: "Ryż biały (suchy)", kcal: 344, protein: 6.7, carbs: 78.9 },
@@ -151,7 +163,6 @@
 
         let dailyMeals = [];
 
-        // Wypełnienie listy rozwijanej produktami z bazy
         function renderSelect() {
             const select = document.getElementById("foodSelect");
             select.innerHTML = "";
@@ -163,7 +174,6 @@
             });
         }
 
-        // Dodanie posiłku do dziennego jadłospisu
         function addMeal() {
             const select = document.getElementById("foodSelect");
             const weight = parseFloat(document.getElementById("weightInput").value);
@@ -187,13 +197,11 @@
             renderMeals();
         }
 
-        // Usunięcie posiłku z listy
         function removeMeal(index) {
             dailyMeals.splice(index, 1);
             renderMeals();
         }
 
-        // Odświeżenie tabeli i sumy makroskładników
         function renderMeals() {
             const tbody = document.getElementById("mealList");
             tbody.innerHTML = "";
@@ -225,7 +233,6 @@
             document.getElementById("totalCarbs").textContent = totalCarbs.toFixed(1);
         }
 
-        // Dodanie własnego produktu do bazy w pamięci strony
         function addToDatabase() {
             const name = document.getElementById("newName").value.trim();
             const kcal = parseFloat(document.getElementById("newKcal").value);
@@ -240,7 +247,6 @@
             foodDatabase.push({ name, kcal, protein, carbs });
             renderSelect();
 
-            // Czyszczenie pól
             document.getElementById("newName").value = "";
             document.getElementById("newKcal").value = "";
             document.getElementById("newProtein").value = "";
@@ -248,9 +254,10 @@
             alert("Dodano produkt do listy wyboru!");
         }
 
-        // Inicjalizacja przy starcie
         renderSelect();
     </script>
 
 </body>
+</html>
+
 </html>
